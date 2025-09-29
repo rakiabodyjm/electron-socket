@@ -1,6 +1,6 @@
 import AppContext from '@renderer/context'
 import { API_URL } from '@renderer/vars'
-import { use, useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Chat } from 'src/interfaces/chat'
 import { User } from 'src/interfaces/user'
 import { io, Socket } from 'socket.io-client'
@@ -15,7 +15,7 @@ export default function AppProvider({
   const [chats, setChats] = useState<Chat[]>([])
   const [channels, setChannels] = useState<string[]>([])
   const [channel, setChannel] = useState<null | string>('public')
-  const [online, setOnline] = useState<boolean>(navigator.onLine)
+  const [online] = useState<boolean>(navigator.onLine)
   const [socket, setSocket] = useState<Socket | null>(null)
   const [onlineUsers, setOnlineUsers] = useState<User[]>([])
 
